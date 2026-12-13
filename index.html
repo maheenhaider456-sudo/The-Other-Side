@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Other Side | Interactive Stories About Human Behaviour</title>
+<meta name="claude:search" content="The Other Side is an interactive storytelling experience about human behaviour. Choose a workplace or everyday conflict, live it through one person’s eyes, make a decision, then switch perspectives and uncover what each person couldn’t see. Ends with an organisational behaviour reflection. Cinematic ivory, navy and burgundy editorial design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4ede0;--card:#fbf6ea;--ink:#14192b;--mut:#5b5f6e;--wine:#6e1a30;--wt:#6e1a30;--sand:#e5d8bf;--line:#d6c8ab;--night:#14192b;--paper:#f4ede0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1322;--card:#181e33;--ink:#f1e8d6;--mut:#a6a8b8;--wine:#9c2e4b;--wt:#e58aa0;--sand:#262d47;--line:#323a57;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1322;--card:#181e33;--ink:#f1e8d6;--mut:#a6a8b8;--wine:#9c2e4b;--wt:#e58aa0;--sand:#262d47;--line:#323a57;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.04;margin:0;letter-spacing:-.025em;font-variation-settings:"opsz" 144}
+:focus-visible{outline:3px solid var(--wt);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{display:inline-flex;align-items:center;gap:11px;font-family:Fraunces,serif;font-size:23px;font-style:italic;font-weight:300;letter-spacing:.01em;background:none;border:0;padding:0;color:inherit}
+.logo circle{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.logo:hover circle:last-child{transform:translateX(4px)}
+.links{display:flex;gap:4px}.lk{background:none;border:0;padding:8px 14px;border-radius:99px;opacity:.75;color:inherit}.lk:hover{opacity:1;background:rgba(127,127,127,.18)}
+.btn{position:relative;overflow:hidden;isolation:isolate;background:var(--wine);color:#fff6ea;border:0;padding:17px 34px;border-radius:99px;font-weight:600;letter-spacing:.01em;transition:transform .3s}
+.btn:before{content:"";position:absolute;inset:0;background:var(--night);transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover:before{transform:none}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ghost:before{background:rgba(127,127,127,.22)}
+.btn.lt{background:var(--paper);color:var(--night)}.btn.lt:before{background:#e9d9bd}
+.hero{background:var(--night);color:var(--paper);overflow:hidden}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:6vh 0 11vh}
+.hero h1{font-size:clamp(46px,7.6vw,118px);font-weight:300;letter-spacing:-.04em;line-height:.98}
+.hero .lead{font-size:20px;opacity:.78;max-width:500px;margin:30px 0 38px}
+.duo{display:grid;grid-template-columns:1fr 1fr;min-height:440px;border-radius:220px 220px 0 0;overflow:hidden;position:relative}
+.duo:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(244,237,224,.45)}
+.duo>div{display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px 30px;animation:fade 1s both}
+.duo .d1{background:#222a45}.duo .d2{background:var(--wine);animation-delay:.25s}
+.duo i{font-style:normal;font-size:13px;opacity:.6;margin-bottom:10px}
+.duo p{margin:0;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(19px,2.2vw,26px);line-height:1.28}
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border:0}
+.sec h2{font-size:clamp(34px,5vw,64px);margin-bottom:52px;max-width:760px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+.how div{border-top:1.5px solid var(--ink);padding-top:18px}
+.how b{font-family:Fraunces,serif;font-weight:300;font-size:46px;color:var(--wt);display:block;line-height:1;margin-bottom:12px}
+.how h3{font-size:23px;margin-bottom:6px;font-weight:400}.how p{margin:0;color:var(--mut);font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.grid.two2{grid-template-columns:1fr 1fr}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px 6px 34px 6px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -20px rgba(20,25,43,.35);border-color:var(--wine)}
+.card .art{height:230px;overflow:hidden;background:var(--night)}
+.card .art svg{height:100%;width:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art svg{transform:scale(1.09) rotate(-1deg)}
+.card .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:32px;font-weight:400;line-height:1.05}.card p{margin:0;color:var(--mut);font-size:15.5px;flex:1}
+.tag{font-size:14px;color:var(--wt);font-weight:600;display:inline-flex;align-items:center;gap:10px}.tag:before{content:"";width:22px;height:1.5px;background:currentColor}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:16px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.dots{display:flex;align-items:center;gap:5px;font-size:13.5px;color:var(--mut)}.dots i{width:12px;height:12px;border-radius:50%;margin-right:0}.dots em{font-style:normal;margin-left:8px}
+.go{font-weight:600;color:var(--wt);border-bottom:1.5px solid transparent;transition:.3s}.card:hover .go{border-color:var(--wt);letter-spacing:.03em}
+.close{background:var(--night);color:var(--paper);text-align:center;padding:130px 0 110px;position:relative;overflow:hidden}
+.close:before,.close:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1.5px solid rgba(244,237,224,.18);top:50%;margin-top:-210px}
+.close:before{left:50%;margin-left:-330px}.close:after{left:50%;margin-left:-90px;border-color:rgba(200,80,110,.35)}
+.close h2{font-size:clamp(42px,8vw,120px);font-style:italic;margin:0 auto 42px;max-width:980px;position:relative}.close .btn{position:relative}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14.5px;padding:34px 0 40px}footer .logo{color:var(--ink);font-size:20px}
+.fg{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.fg p{margin:0;flex-basis:100%;font-size:13.5px}.fl{display:flex;gap:24px}
+.pg{padding:8px 0 100px;max-width:900px;margin:0 auto}.pgw{max-width:1180px}
+.stage{animation:stage .8s cubic-bezier(.2,.7,.2,1) both}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0 12px;margin-bottom:18px}
+.bar{height:3px;background:var(--sand);overflow:hidden}.bar b{display:block;height:100%;background:var(--wine);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.steps{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin-top:9px;gap:6px}.steps span.on{color:var(--wt);font-weight:600}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tl{background:none;border:0;color:var(--mut);padding:6px 0;text-decoration:underline;text-underline-offset:5px}.tl:hover{color:var(--ink)}
+.cine{background:var(--night);color:var(--paper);padding:clamp(34px,6vw,72px);margin:20px 0 44px;border-radius:6px 6px 60px 6px}
+.cine h1{font-size:clamp(42px,7vw,92px);margin:18px 0 28px;letter-spacing:-.035em}
+.cine .tag{color:#e9a8b8}
+.scene{font-family:Fraunces,serif;font-weight:300;font-size:clamp(19px,2.3vw,25px);line-height:1.55;margin:0;max-width:720px;opacity:.92}
+.ask{font-size:clamp(28px,3.6vw,42px);margin:0 0 26px;font-weight:300}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.char{--c:#333;background:var(--card);border:1px solid var(--line);padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;border-radius:6px}
+.char:nth-child(2){border-radius:140px 140px 6px 6px}.char:nth-child(3){border-radius:6px 6px 6px 60px}.char:nth-child(1){border-radius:6px 60px 6px 6px}
+.char:hover{transform:translateY(-8px);box-shadow:0 30px 50px -22px var(--c)}
+.char .hd{background:var(--c);color:#fff4e6;padding:30px 26px 24px;display:flex;flex-direction:column;gap:14px;min-height:200px;justify-content:flex-end;position:relative;transition:padding .4s}
+.char:nth-child(2) .hd{padding-top:56px;align-items:center;text-align:center}
+.char:hover .hd{padding-bottom:34px}
+.mk{font-family:Fraunces,serif;font-weight:300;font-size:92px;line-height:.8;opacity:.9;font-style:italic}
+.char h3{font-size:30px;font-weight:400}.char .role{font-size:14.5px;opacity:.8;margin-top:2px}
+.char .bd{padding:22px 26px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.char q{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:21px;line-height:1.35;quotes:none;color:var(--ink)}
+.char small{color:var(--mut);font-size:14px;line-height:1.5;flex:1}
+.char .go{align-self:flex-start;color:var(--c)}.char:hover .go{border-color:var(--c)}
+.char:nth-child(2) .go{align-self:center}
+.who{background:var(--c);color:#fff4e6;margin:14px 0 22px;padding:clamp(26px,4vw,44px);display:flex;gap:22px;align-items:flex-end;border-radius:6px 6px 6px 60px;overflow:hidden;position:relative}
+.who .mk{font-size:clamp(90px,14vw,150px)}
+.who h2{font-size:clamp(38px,6vw,68px);font-weight:300}.who small{font-size:15px;opacity:.82;display:block;margin-top:6px}
+.blk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--wine));padding:26px 30px;margin:16px 0;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.blk h3{font-size:24px;margin-bottom:12px;font-weight:400;color:var(--ink)}.blk p{margin:0}.blk p+p{margin-top:10px}
+.blk ul{margin:0;padding:0;list-style:none}.blk li{margin:12px 0;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:21px;line-height:1.4;padding-left:20px;position:relative}
+.blk li:before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1.5px;background:var(--c,var(--wine))}
+.kn{display:grid;grid-template-columns:1fr 1fr;gap:22px}.kn h4{margin:0 0 6px;font-size:14px;color:var(--wt);font-weight:600}
+.blk.new{background:var(--wine);border-color:var(--wine);color:#fff3ea;border-left-color:#e9a8b8}.blk.new h3{color:#fff3ea}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{position:relative;overflow:hidden;isolation:isolate;background:var(--card);border:1px solid var(--ink);padding:18px 22px;text-align:left;transition:padding .35s,color .35s,opacity .35s;border-radius:4px}
+.opt:before{content:"";position:absolute;inset:0;background:var(--c,var(--ink));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.opt:hover:not(:disabled){color:#fff4e6;padding-left:32px}.opt:hover:not(:disabled):before,.opt.pick:before{transform:none}
+.opt.pick{color:#fff4e6;border-color:var(--c)}.opt:disabled:not(.pick){opacity:.4;cursor:default}.opt.pick{cursor:default}
+.res{border-left:4px solid var(--c,var(--wine));padding:8px 0 8px 24px;margin:28px 0;animation:rise .7s both}
+.res b{font-family:Fraunces,serif;font-weight:400;font-size:24px}.res p{margin:8px 0 0;font-size:18px}
+.sw{background:var(--night);color:var(--paper);padding:clamp(30px,5vw,56px);margin-top:30px;animation:rise .8s both;border-radius:6px 60px 6px 6px}
+.sw h3{font-size:clamp(32px,4.4vw,52px);margin-bottom:10px}.sw p{margin:0 0 26px;opacity:.78;max-width:500px}
+.sw .row{display:flex;gap:12px;flex-wrap:wrap}.sw .btn{font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:16px 0}.two .blk{margin:0;border-left-width:4px}
+.ob{background:var(--night);color:var(--paper);padding:clamp(28px,5vw,48px);margin:18px 0;border-radius:6px 6px 6px 50px;animation:rise .7s both}
+.ob small{opacity:.6;font-size:14px}.ob h3{font-size:34px;margin:8px 0 12px}.ob p{margin:0;opacity:.88}
+.les{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(26px,4vw,44px);line-height:1.2;border-top:1.5px solid var(--wine);padding:30px 0 0;margin:44px 0 10px;letter-spacing:-.02em}
+.les small{display:block;font:600 14px "Instrument Sans";font-style:normal;color:var(--wt);letter-spacing:0;margin-bottom:10px}
+.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.curtain{position:fixed;inset:0;z-index:50;background:var(--c);color:#fff4e6;display:grid;place-items:center;pointer-events:none;animation:cur 1.25s cubic-bezier(.7,0,.2,1) both}
+.curtain span{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(44px,10vw,120px);animation:fade .5s .25s both}
+.curtain i{display:block;font:500 15px "Instrument Sans";font-style:normal;text-align:center;opacity:.8}
+.abt{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}.abt h2{margin:0}.abt p{margin:0 0 16px;font-size:18px;color:var(--mut)}.abt p:first-child{color:var(--ink);font-family:Fraunces,serif;font-weight:300;font-size:clamp(22px,2.6vw,30px);line-height:1.4}
+.close p{position:relative;opacity:.75;max-width:520px;margin:-18px auto 38px}
+.rvc{position:fixed;inset:0;z-index:60;background:var(--night);color:var(--paper);display:grid;place-items:center;text-align:center;padding:30px;cursor:pointer;overflow:hidden;animation:fade .7s both}
+.rvc:before{content:"";position:absolute;width:30vmin;height:30vmin;border-radius:50%;border:1.5px solid var(--c);animation:ring 4.6s ease-out both}
+.rvc h2{position:relative;font-size:clamp(38px,8vw,104px);font-style:italic;max-width:900px;animation:rvq 2.4s .5s cubic-bezier(.2,.7,.2,1) both}
+.rvc small{position:relative;display:block;margin-top:34px;opacity:.6;animation:fade 1s 2.6s both}
+.note{border-left:2px solid var(--line);padding:6px 0 6px 18px;color:var(--mut);margin:22px 0;font-size:15.5px}
+.btn.big{font-size:18px;padding:21px 44px;letter-spacing:.07em}
+.cmp{display:grid;grid-template-columns:1fr 1fr;margin:28px 0 0;animation:rise .8s both}.cmp>div{padding:clamp(22px,3vw,34px)}.cmp h3{font-size:28px;margin-bottom:10px}.cmp p{margin:8px 0}.cmp .b4{background:var(--card);border:1px solid var(--line)}.cmp .af{background:var(--c);color:#fff4e6}
+@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(5);opacity:0}}@keyframes rvq{from{opacity:0;filter:blur(14px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
+@keyframes cur{0%{transform:translateX(-101%)}35%,60%{transform:none}100%{transform:translateX(101%);visibility:hidden}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes stage{from{opacity:0;transform:translateY(26px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}.hg{grid-template-columns:1fr;gap:40px;padding-bottom:0}.duo{min-height:320px;max-width:520px}}
+@media (max-width:700px){.wrap{padding:0 20px}.grid,.grid.two2,.kn{grid-template-columns:1fr}.how{grid-template-columns:1fr;gap:26px}.sec{padding:64px 0}.duo{min-height:270px;border-radius:140px 140px 0 0}.who{flex-direction:column;align-items:flex-start;gap:6px}.card .art{height:190px}.char .hd{min-height:150px}.mk{font-size:70px}.links .lk{padding:8px 10px}.steps span:not(.on){font-size:0}.steps span:not(.on):before{content:"•";font-size:14px}body{font-size:16px}.close:before,.close:after{width:260px;height:260px;margin-top:-130px}.close:before{margin-left:-200px}.close:after{margin-left:-60px}}
+@media (max-width:980px){.abt{grid-template-columns:1fr;gap:26px}.grid:not(.two2)>.card:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:700px){.cmp{grid-template-columns:1fr}.btn.big{width:100%;padding:20px 20px;font-size:16px}.hero .btn{width:100%;margin-bottom:10px}.fg{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.curtain{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React;const html=htm.bind(React.createElement);
+const S=[
+{id:"silent",title:"The Silent Teammate",tag:"Group project",desc:"Three weeks of silence, one blank page, and a group chat message that changed everything.",pal:["#14192b","#6e1a30","#e5d8bf"],
+scene:"It’s Wednesday night, two days before a final marketing presentation. The shared document has four finished sections and one blank page titled “Maya: Market Analysis.” In three weeks Maya has answered two of twenty-six group messages, and she skipped last Thursday’s meeting without a word. Daniel, the team lead, has just posted: “Is anyone actually working on their part?”",
+chars:[
+{n:"Daniel",role:"Team lead",c:"#14192b",q:"“If I don’t push, nobody will.”",
+th:["Two replies in three weeks. She’s coasting on us.","My name is on this project as lead. If it flops, it’s mine.","I’ve put in fourteen extra hours. Where’s the fairness?"],
+feel:"Frustrated and exhausted, and quietly afraid he’s a poor leader.",pr:"His grade, his reputation, and a belief that good leaders hold people accountable.",
+know:"A blank page, unanswered messages and a missed meeting.",dk:"Why Maya went quiet, and that his chat message reads like a warning.",
+un:"Daniel has been rewriting slides every night because the instructor warned him that one weak section would lower the whole group’s grade. He was too proud to ask for help.",
+ch:[["Post a firmer message naming Maya in the group chat","The chat goes quiet. Sofia stops replying too, and Maya reads it at 1 a.m. and mutes the group. Daniel feels in control for an hour, then notices the page is still blank and trust is lower."],["Message Maya privately: “I’m worried about Friday. What would make this easier?”","Maya takes forty minutes to answer, then admits she’s stuck. It isn’t magic: Daniel has to swallow his irritation and agree to a shorter section, but the deadline becomes possible."],["Rewrite her section himself and say nothing","The deck is finished on time. Daniel is drained, the instructor can’t tell who did what, and Maya, seeing the finished slide, concludes she was never needed."]]},
+{n:"Maya",role:"The silent teammate",c:"#6e1a30",q:"“Every time I start, it feels like proof I don’t belong.”",
+th:["My writing is weaker than theirs. They’ll see it.","Daniel’s messages feel like a warning before a punishment.","If I stay out of sight a little longer, it might get less awkward."],
+feel:"Ashamed and anxious, and relieved only when she avoids the chat.",pr:"Night shifts at a pharmacy, a younger brother to look after, and a lifelong habit of going quiet when she isn’t sure.",
+know:"She has an honest, unfinished draft, and she knows exactly how late she is.",dk:"That Daniel is under pressure too, and that the group would likely welcome a rough draft.",
+un:"Maya had written a full draft on Sunday. She deleted it after Daniel’s message about “people who think group work is optional.” Silence felt safer than being judged.",
+ch:[["Send the rough draft tonight with an honest note","Daniel replies within minutes: “Thank you. Let’s fix it together.” The draft needs work, but Maya feels like a member again. Both still have trust to rebuild."],["Keep polishing alone until it feels safe","By Thursday midnight she has a better draft, but the group has already decided she’s a free-rider. A good section arrives into a damaged relationship."],["Tell Sofia everything and ask her to talk to Daniel","Sofia relays it, but Daniel hears it second-hand and feels ambushed. Things improve, though Maya has outsourced the hardest conversation."]]},
+{n:"Sofia",role:"The peacemaker",c:"#3d5a50",q:"“I’m not taking sides. I just want it to be over.”",
+th:["If I speak up, I break Maya’s confidence.","Daniel is right about the work and wrong about the tone.","Why am I the one managing everyone’s feelings?"],
+feel:"Torn and tense, and quietly resentful of being in the middle.",pr:"She wants a good grade, a calm team, and to keep a promise to Maya.",
+know:"That Maya is overwhelmed, and that Daniel is burned out.",dk:"How badly the chat message landed, and how close Maya is to dropping the course.",
+un:"Maya told Sofia in confidence about her job and family load. Sofia kept the secret, hoping things would settle. Her silence let both people misread each other.",
+ch:[["Keep the promise and stay out of it","The conflict grows. By Thursday Daniel is furious, Maya has left the chat, and Sofia feels complicit in both."],["Ask Maya’s permission to share part of what she told you","Maya hesitates, then agrees to a limited version. Daniel hears a calm, honest explanation from Sofia, and the group meets again on Thursday."],["Call a short team meeting with no blame","Daniel arrives defensive and Maya barely speaks, but Sofia’s structure (“what does each of us need?”) keeps it on track. It’s awkward, and it works well enough."]]}],
+rf:["Daniel read Maya’s silence as not caring. It was shame, and his own tone fed it.","Maya read Daniel’s urgency as contempt. It was fear of failing as the leader.","Sofia assumed silence protects people. It protected the secret, not the team."],
+obs:[["Fundamental attribution error","Daniel explained Maya’s silence by her character (“lazy”). Maya explained Daniel’s tone by his (“harsh”). Each excused their own behaviour by circumstance and judged the other by trait."],["Trust and teamwork","Trust drops fast when people see only behaviour, not intent. Teams recover when someone makes it safe to say what is hard."],["Emotional intelligence","Daniel needed self-regulation before he typed. Maya needed to name her fear. Sofia needed to notice that her silence was shaping the outcome."]],
+bet:"Daniel asks before he accuses. Maya sends an unfinished draft early. Sofia asks permission to share what she knows. Nobody was a villain, and nobody was blameless.",
+les:"When someone goes quiet, ask what is in their way before you decide what is in their character."},
+{id:"manager",title:"The Unfair Manager",tag:"Workplace",desc:"A report is rejected in front of eight people. Was it cruelty, panic, or a missing email?",pal:["#6e1a30","#14192b","#d9c4a0"],
+scene:"Monday, 9:10 a.m. Mr. Hassan opens the weekly meeting by handing back Priya’s market report: “This can’t go to the client. The numbers are wrong. Did anybody check this?” Eight colleagues watch. Priya spent three late evenings on it. Karan, a senior colleague competing with Priya for the same promotion, says nothing.",
+chars:[
+{n:"Priya",role:"Analyst",c:"#6e1a30",q:"“I did everything he asked. It’s never enough.”",
+th:["He chose to do this in front of everyone.","I used the file he gave me. How is this my fault?","If I speak now, I’ll cry."],
+feel:"Humiliated and angry, and fighting back tears.",pr:"A promotion review in six weeks, and a belief that quiet diligence will eventually be noticed.",
+know:"She used the figures from the shared drive and checked them twice.",dk:"That the director changed the budget on Friday night, and Hassan only learned at 8 a.m.",
+un:"On Thursday, Priya emailed Hassan about two figures that looked off. He never replied, and she finished the report without chasing him.",
+ch:[["Defend herself in the meeting: “I used the file you sent me.”","It’s true, but it lands as a public rebuttal. Hassan stiffens, and the team watches two people argue instead of fixing the problem. She’s right on facts and worse off on relationship."],["Stay calm, then ask for ten minutes privately","Hassan, calmer, reads her Thursday email and winces. He apologises for the tone, not the standard. They fix the figures by lunch."],["Say nothing and quietly start looking for another team","Nobody learns what went wrong. Priya’s effort drops, and Hassan assumes the matter is closed."]]},
+{n:"Mr. Hassan",role:"Department manager",c:"#14192b",q:"“I can’t manage everyone’s feelings and a broken budget.”",
+th:["The director called at 8 a.m. The budget is off by twelve percent.","If this reaches the client, we lose the account.","I don’t have time to be gentle."],
+feel:"Stressed, embarrassed in front of his own boss, and defensive.",pr:"A client deadline and a director who rewards results over process.",
+know:"The client numbers are wrong, and he was blindsided that morning.",dk:"That Priya used the file as given, and had flagged a concern he never read.",
+un:"Hassan hasn’t slept well since the restructuring announcement, and he promised the director a flawless client pack. His harshness was fear, but fear doesn’t excuse humiliating someone.",
+ch:[["Keep criticising in the meeting to set a standard","The meeting ends fast. Four people stop volunteering ideas. Hassan gets compliance, not honesty."],["Pause, say the budget changed, and move the detail to a private talk","The team exhales. Priya isn’t exposed, and the error becomes a shared problem."],["Apologise publicly for the tone, then still fix the figures","It costs some pride, but the team sees that high standards and respect can coexist."]]},
+{n:"Karan",role:"Senior colleague",c:"#8a6a2b",q:"“It’s not my job to rescue anyone.”",
+th:["This mistake is useful to me.","I got the revised budget on Friday and didn’t forward it.","Maybe I should speak. Maybe not."],
+feel:"Uneasy and guilty, and tempted to stay invisible.",pr:"A promotion race, a reputation for being safe, and fear of seeming disloyal.",
+know:"The budget file changed on Friday.",dk:"That Priya had emailed Hassan, and that the team already reads the meeting as unfair.",
+un:"Karan received the revised figures on Friday and assumed Hassan would tell everyone. He didn’t pass them to Priya, partly out of rivalry. He isn’t the villain, but his silence made the failure possible.",
+ch:[["Say nothing; it’s not your problem","Priya’s review suffers, and when the story surfaces later, Karan’s silence is remembered."],["Tell Hassan privately that the file changed on Friday","Hassan goes quiet, then thanks him. Karan loses a small advantage and gains trust."],["Send the corrected file to Priya after the meeting","Priya fixes it in an hour. She’s grateful, and she asks why he hadn’t shared it earlier. It’s a fair question."]]}],
+rf:["Priya assumed Hassan chose to shame her. He was reacting to a surprise, and she hadn’t chased his reply.","Hassan assumed carelessness. He never read her warning, and it cost him the fact.","Karan assumed silence was neutral. It was a choice that shaped the outcome."],
+obs:[["Organizational justice","People judge fairness by outcomes, process and treatment. The correction itself may have been fair. The public delivery felt unfair."],["Stress and decision-making","Under pressure, attention narrows. Hassan made a fast, poor call in front of eight witnesses."],["Leadership styles","A directive style can work in a crisis, but it still needs respect. Used publicly, it weakened trust."]],
+bet:"Hassan separates the problem from the person and keeps criticism private. Priya follows up when an email goes unanswered. Karan shares what he knows.",
+les:"Be firm about the work and gentle about the person, and never leave critical information with only one person."},
+{id:"customer",title:"The Angry Customer",tag:"Service",desc:"A shouting customer. A calm agent. Both of them are having a very bad day.",pal:["#b5654a","#1b2236","#efe0c8"],
+scene:"Omar’s wedding gift for his sister was delayed for the third time. After four transfers, he finally reaches Sara, and he’s shouting. Sara has a refund policy she can’t break, and a queue of 40 waiting calls.",
+chars:[
+{n:"Omar",role:"The customer",c:"#b5654a",q:"“Does anybody here actually listen?”",
+th:["This is the third time they’ve failed me.","I’ve been transferred four times already.","The wedding is on Saturday. This can’t wait."],
+feel:"Furious, helpless, and ignored.",pr:"A family event, a promise he made to his sister, and no time left.",
+know:"He knows only that no one has solved it. He doesn’t know who he is speaking to, or what she is allowed to do.",
+un:"Sara didn’t cause the delays. She took Omar’s call after being shouted at all morning, and she genuinely wants to help within limited rules.",
+ch:[["Keep shouting until someone gives in","Sara’s voice tightens. She repeats the policy script, and the call gets worse."],["Take a breath and explain what he needs by Saturday","Sara listens, and finds an express re-ship that policy does allow."],["Hang up and write a public complaint","He feels a moment of relief, but his gift is still late."]]},
+{n:"Sara",role:"Support agent",c:"#1b2236",q:"“I’m on your side, I promise.”",
+th:["I’ve been shouted at six times this morning.","The policy blocks the refund he wants.","If I don’t stay calm, the call is lost."],
+feel:"Tired, tense, and emotionally drained from staying polite.",pr:"Call-time targets, a strict refund policy, and 40 people waiting.",
+know:"She sees a system that failed him, and she knows exactly how powerless the script makes her.",
+un:"Omar isn’t angry at Sara. He is angry at the system, and Sara is simply the first human he could reach.",
+ch:[["Read the policy and apologise formally","Omar hears a script, not a person, and gets angrier."],["Say: “I’m sorry. Let me find what I can do.”","The tone softens. Together they find an express option."],["Escalate to a supervisor immediately","The call is handed off, and Omar has to explain everything again."]]}],
+mis:"Omar thought Sara was dodging him. Sara thought Omar was attacking her. Both were reacting to a broken process, not to each other.",
+pp:["Omar: a fixed date, a family promise, repeated failure.","Sara: targets, rigid rules, emotional exhaustion."],
+bet:"Omar states the one thing he needs. Sara acknowledges the feeling before the policy. Two people versus the problem, not each other.",
+ob:["Emotional Labour","Service workers must display calm and kindness whatever they feel. It is real work, and it wears people down."]},
+{id:"idea",title:"The Stolen Idea",tag:"Credit",desc:"One idea. Two people who each remember a different origin story.",pal:["#3c4a6e","#7a1f35","#ead8b8"],
+scene:"Two weeks after a casual chat by the coffee machine, Ayesha presents a campaign idea to the director, who loves it. Bilal, sitting at the back, recognises every word of the core concept as his own.",
+chars:[
+{n:"Bilal",role:"Junior designer",c:"#3c4a6e",q:"“That was mine. She didn’t even mention me.”",
+th:["I said this exact thing to her two weeks ago.","She took credit, and I sat there silently.","Why do I always get overlooked?"],
+feel:"Betrayed, invisible, and angry at himself for staying quiet.",pr:"He’s new, wants to be noticed, and fears being labelled difficult.",
+know:"He remembers the exact moment he said it, and he remembers that no one wrote it down.",
+un:"Ayesha had spent two weeks developing a rough sentence into a full plan. In her memory, the idea grew slowly out of many conversations.",
+ch:[["Accuse her publicly","Ayesha is shocked and defensive. The director sees a conflict, not the idea."],["Speak to her privately and calmly","Ayesha’s face falls. She apologises sincerely and offers to correct it."],["Say nothing and resent it quietly","The resentment spreads. Bilal stops sharing ideas altogether."]]},
+{n:"Ayesha",role:"Senior marketer",c:"#7a1f35",q:"“I built this from nothing, I think.”",
+th:["I worked so hard on this plan.","I can’t remember where the first spark came from.","This promotion decision is next month."],
+feel:"Excited, proud, and under pressure to impress.",pr:"A promotion review, a director who rewards bold ideas, and a culture of standing out.",
+know:"To her, the idea feels like her own because she has shaped it for two weeks.",
+un:"Ayesha didn’t knowingly steal. She forgot the origin of a casual comment, and she doesn’t know how much it meant to Bilal.",
+ch:[["Notice Bilal’s face and ask him after the meeting","He tells her the truth. She apologises and credits him to the director."],["Carry on, assuming the idea is entirely hers","Bilal’s trust vanishes. She never realises why."],["Credit the team in the presentation from the start","Everyone feels included, including Bilal."]]}],
+mis:"It’s tempting to see only a thief and a victim. In reality, Ayesha may have honestly forgotten the origin, while Bilal felt every second of it. Ambiguity about credit hurts more than the idea itself.",
+pp:["Bilal: new, anxious about being overlooked, afraid of speaking up.","Ayesha: promotion pressure, a competitive culture, honest memory gaps."],
+bet:"Teams name idea origins out loud, and Bilal speaks early and privately. Credit becomes a habit, not a favour.",
+ob:["Psychological Ownership","People feel that ideas, work and roles are “theirs”, and they react strongly when that feeling is threatened. Naming credit early protects it."]}
+];
+
+const MQ=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function Art({s,r=0}){const[a,b,c]=s.pal;const i=S.indexOf(s);const id="g"+i+r;
+return html`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id=${id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color=${a}/><stop offset="1" stop-color=${b}/></linearGradient></defs>
+<rect width="400" height="190" fill=${"url(#"+id+")"}/>
+<circle cx=${130+i*20} cy="70" r="46" fill=${c} opacity=".92"/><path d=${"M"+(60+i*20)+" 190 Q"+(130+i*20)+" 100 "+(200+i*20)+" 190Z"} fill=${c} opacity=".92"/>
+<circle cx=${280-i*15} cy="84" r="40" fill=${b} stroke=${c} stroke-width="3"/><path d=${"M"+(215-i*15)+" 190 Q"+(280-i*15)+" 112 "+(345-i*15)+" 190Z"} fill=${b} stroke=${c} stroke-width="3"/>
+${i%2?html`<path d="M200 20 L200 170" stroke=${c} stroke-width="2" stroke-dasharray="4 7"/>`:html`<circle cx="200" cy="95" r="76" fill="none" stroke=${c} stroke-width="1.5" stroke-dasharray="3 8"/>`}</svg>`}
+function Card({s,go}){return html`<button class="card" onClick=${()=>go(s.id)}><div class="art"><${Art} s=${s}/></div><div class="body"><span class="tag">${s.tag}</span><h3>${s.title}</h3><p>${s.desc}</p><div class="foot"><span class="dots">${s.chars.map(c=>html`<i key=${c.n} style=${{background:c.c}} title=${c.n}></i>`)}<em>${s.chars.length} perspectives</em></span><span class="go">Start story</span></div></div></button>`}
+const Mark=html`<svg viewBox="0 0 34 22" width="34" height="22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><circle cx="23" cy="11" r="10" fill="none" stroke="#c4506e" stroke-width="1.6"/></svg>`;
+function Nav({go}){return html`<div class="wrap"><nav><button class="logo" onClick=${()=>go("home")}>${Mark}<span>The Other Side</span></button><div class="links"><button class="lk" onClick=${()=>go("home")}>Home</button><button class="lk" onClick=${()=>go("stories")}>Stories</button></div></nav></div>`}
+const P=[["“I only said it to protect the team.”","“You said it in front of everyone.”"],["“I just needed some time.”","“You never once asked me.”"],["“I did everything right.”","“You never asked me why.”"]];
+function Duo(){const[i,setI]=useState(0);useEffect(()=>{if(MQ())return;const t=setInterval(()=>setI(x=>(x+1)%P.length),5400);return()=>clearInterval(t)},[]);
+return html`<div class="duo"><div class="d1" key=${"a"+i}><i>One memory</i><p>${P[i][0]}</p></div><div class="d2" key=${"b"+i}><i>The other</i><p>${P[i][1]}</p></div></div>`}
+function Home({go,lib}){return html`<div class="stage">
+<header class="hero"><${Nav} go=${go}/><div class="wrap hg"><div><h1>You know what happened. But do you know their side?</h1>
+<p class="lead">Every conflict has people who each feel completely right. Live the moment through their eyes, make the choice they faced, then switch sides and see what you couldn’t.</p>
+<button class="btn lt" onClick=${lib}>Explore the Stories</button> <button class="btn ghost" onClick=${()=>{const e=document.getElementById("how");e&&e.scrollIntoView({behavior:MQ()?"auto":"smooth"})}}>How it works</button></div><${Duo}/></div></header>
+<div class="wrap"><section class="sec"><div class="abt"><h2 style=${{margin:0}}>Why The Other Side exists</h2><div><p>Most conflicts are not caused by one bad person. They grow when two people act on different information, pressures and fears.</p><p>Here you live a situation through one person’s eyes, make a decision, then see what they couldn’t. Each story draws on organisational behaviour: perception, attribution, communication, trust and fairness.</p><p>It isn’t about excusing anyone. People can understand each other and still be accountable for what they did.</p></div></div></section>
+<section class="sec" id="how"><h2>How it works</h2><div class="how">
+<div><b>1</b><h3>Pick a story</h3><p>Real situations from work, study and everyday life.</p></div>
+<div><b>2</b><h3>Choose a side</h3><p>Their thoughts, pressures, and what they can and can’t see.</p></div>
+<div><b>3</b><h3>Decide</h3><p>Choose what you would do in their place, and live with the result.</p></div>
+<div><b>4</b><h3>Switch</h3><p>Step across, and uncover what stayed hidden.</p></div></div></section>
+<section class="sec"><h2>Featured stories</h2><div class="grid">${S.slice(0,3).map(s=>html`<${Card} key=${s.id} s=${s} go=${go}/>`)}</div>
+<div class="act"><button class="btn ghost" onClick=${lib}>See all four stories</button></div></section></div>
+<section class="close"><div class="wrap"><h2>Before you judge, switch sides.</h2><p>Four stories. Each one has a side you haven’t seen yet.</p><button class="btn lt" onClick=${lib}>Explore the Stories</button></div></section></div>`}
+function Library({go}){return html`<div class="wrap pg pgw stage"><div class="cine" style=${{marginBottom:48}}><span class="tag">The library</span><h1>Choose a story</h1><p class="scene">Each takes about five minutes. Each has people who are all convinced they’re right, and each is partly responsible.</p></div><div class="grid two2">${S.map(s=>html`<${Card} key=${s.id} s=${s} go=${go}/>`)}</div></div>`}
+function Story({s,back,again}){
+const[ph,setPh]=useState("pick");const[ord,setOrd]=useState([]);const[r,setR]=useState(1);const[pick,setPick]=useState(null);const[rv,setRv]=useState(null);const[cin,setCin]=useState(true);const[re,setRe]=useState(null);const[seen,setSeen]=useState(false);const[dec,setDec]=useState({});
+useEffect(()=>{window.scrollTo({top:0,behavior:"smooth"})},[ph,ord.length,cin]);
+useEffect(()=>{if(ph==="reveal"&&cin){const t=setTimeout(()=>setCin(false),MQ()?1500:4800);return()=>clearTimeout(t)}},[ph,cin]);
+const n=s.chars.length;
+const start=i=>{setOrd([i]);setR(1);setPick(null);setPh("play")};
+const go2=i=>{setOrd([...ord,i]);setR(1);setPick(null);setRv(null);setPh("play")};
+const openRv=i=>{setRv(i);setCin(true);setRe(null);setSeen(false);setPh("reveal")};
+const reset=()=>{setPh("pick");setOrd([]);setPick(null);setR(1);setRv(null);setCin(true);setRe(null);setSeen(false);setDec({})};
+const step=ph==="pick"?0:ph==="reflect"?n+1:ord.length;
+const pct=ph==="pick"?5:ph==="reflect"?100:10+((ord.length-1+(r/4)*.7+(pick!==null?.3:0))/n)*86;
+const bar=html`<div class="prog" role="progressbar" aria-label="Story progress" aria-valuenow=${Math.round(pct)} aria-valuemin="0" aria-valuemax="100"><div class="bar"><b style=${{width:pct+"%"}}></b></div><div class="steps">${["Choose",...s.chars.map((_,i)=>"Side "+(i+1)),"Reflect"].map((t,i)=>html`<span key=${i} class=${i===step?"on":""}>${t}</span>`)}</div></div>`;
+const top=html`<div class="top"><button class="tl" onClick=${back}>All stories</button>${ph!=="pick"&&html`<button class="tl" onClick=${reset}>Restart story</button>`}</div>`;
+if(ph==="pick")return html`<div class="wrap pg pgw" key="pick">${bar}${top}<div class="stage"><div class="cine"><span class="tag">${s.tag}</span><h1>${s.title}</h1><p class="scene">${s.scene}</p></div>
+<h2 class="ask">Whose side do you want to see first?</h2>
+<div class="chars">${s.chars.map((c,i)=>html`<button class="char" key=${c.n} style=${{"--c":c.c}} onClick=${()=>start(i)}><div class="hd"><span class="mk">${c.n[0]}</span><div><h3>${c.n}</h3><div class="role">${c.role}</div></div></div><div class="bd"><q>${c.q}</q><small>${c.feel}</small><span class="go">See their side</span></div></button>`)}</div></div></div>`;
+if(ph==="reveal"){const pv=s.chars[ord[ord.length-1]],t=s.chars[rv],pk=dec[ord[ord.length-1]];
+if(cin)return html`<div class="rvc" key="cin" role="button" tabindex="0" aria-label="Continue to the reveal" onClick=${()=>setCin(false)} onKeyDown=${e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setCin(false)}}} style=${{"--c":t.c}}><div><h2>What if you knew what they knew?</h2><small>Tap to continue</small></div></div>`;
+return html`<div class="wrap pg" key="rv">${bar}${top}<div class="stage" style=${{"--c":t.c}}><div class="who"><span class="mk">${t.n[0]}</span><h2>${t.n}<small>The side you couldn’t see</small></h2></div>
+<div class="blk new"><h3>What you didn’t have</h3><p>${t.un}</p></div>
+<div class="blk"><h3>What ${t.n} knew</h3><p>${t.know}</p></div>
+<div class="blk"><h3>Their private concerns</h3><ul>${t.th.map(x=>html`<li key=${x}>${x}</li>`)}</ul></div>
+<div class="blk"><h3>The pressure behind it</h3><p>${t.pr}</p><p>${t.feel}</p></div>
+<p class="note">Knowing why someone acted is not the same as agreeing with what they did. ${t.n} and ${pv.n} are each still responsible for their own choices.</p>
+<div style=${{"--c":pv.c,marginTop:36}}><h3 class="ask" style=${{fontSize:30,marginBottom:8}}>Would you decide differently as ${pv.n}?</h3><p style=${{color:"var(--mut)",margin:0}}>You chose: “${pv.ch[pk][0]}”</p><div class="opts">${pv.ch.map((o,i)=>html`<button key=${i} class=${"opt"+(re===i?" pick":"")} onClick=${()=>setRe(i)}>${o[0]}</button>`)}</div>
+${re!==null&&html`<div class="res"><b>${re===pk?"You held your decision":"You changed your mind"}</b><p>${pv.ch[re][1]}</p><p>${re===pk?"More information can explain someone’s behaviour without making every action right. Holding your choice is allowed.":"Understanding changes what you try first. It doesn’t undo what already happened."}</p></div>`}</div>
+${!seen&&html`<div class="act"><button class="btn big" onClick=${()=>setSeen(true)}>I SEE IT DIFFERENTLY NOW</button></div>`}
+${seen&&html`<div style=${{"--c":t.c}}><div class="cmp"><div class="b4"><h3>Before</h3><p>From ${pv.n}’s side you thought: “${pv.th[0]}”</p><p>You chose: ${pv.ch[pk][0]}</p></div><div class="af"><h3>After</h3><p>You learned: ${t.un}</p><p>${t.n} was thinking: “${t.th[0]}”</p><p>${re!==null&&re!==pk?"You now lean toward: "+pv.ch[re][0]:"Your choice: "+pv.ch[re===null?pk:re][0]}</p></div></div><div class="act"><button class="btn" onClick=${()=>go2(rv)}>Continue as ${t.n}</button></div></div>`}
+</div></div>`}
+if(ph==="reflect"){const obs=s.obs||[s.ob];return html`<div class="wrap pg" key="ref">${bar}${top}<div class="stage"><span class="tag">Final reflection</span><h1 style=${{fontSize:"clamp(42px,7vw,86px)",margin:"16px 0 26px"}}>The full picture</h1>
+${s.rf?html`<h3 class="ask" style=${{fontSize:28}}>What each person misunderstood</h3><div class="two">${s.chars.map((c,i)=>html`<div class="blk" key=${c.n} style=${{"--c":c.c}}><h3>${c.n}</h3><p>${s.rf[i]}</p></div>`)}</div>`:html`<div class="blk"><h3>What you may have misunderstood</h3><p>${s.mis}</p></div><div class="two">${s.chars.map((c,i)=>html`<div class="blk" key=${c.n} style=${{"--c":c.c}}><h3>${c.n}’s pressures</h3><p>${s.pp[i]}</p></div>`)}</div>`}
+${obs.map(o=>html`<div class="ob" key=${o[0]}><small>OB insight</small><h3>${o[0]}</h3><p>${o[1]}</p></div>`)}
+<div class="blk"><h3>What could have been handled differently</h3><p>${s.bet}</p></div>
+${s.les&&html`<div class="les"><small>One lesson for real life</small>${s.les}</div>`}
+<div class="act"><button class="btn" onClick=${again}>Try another story</button><button class="btn ghost" onClick=${reset}>Restart story</button></div></div></div>`}
+const c=s.chars[ord[ord.length-1]],later=ord.length>1,rem=s.chars.map((_,i)=>i).filter(i=>!ord.includes(i));
+const sec=[["The situation",html`<p>${s.scene}</p>`],
+["What goes through "+c.n+"’s mind",html`<ul>${c.th.map(t=>html`<li key=${t}>${t}</li>`)}</ul>`],
+["Feelings and pressure",html`<p><b>${c.feel}</b></p><p>${c.pr}</p>`],
+["What "+c.n+" knows, and doesn’t",c.dk?html`<div class="kn"><div><h4>Can see</h4><p>${c.know}</p></div><div><h4>Can’t see</h4><p>${c.dk}</p></div></div>`:html`<p>${c.know}</p>`]];
+return html`<div class="wrap pg" key=${"play"+ord.join("")}>${bar}<div class="curtain" style=${{"--c":c.c}}><div><span>${c.n}</span><i>${later?"Switching perspective":"Their side"}</i></div></div>${top}
+<div class="stage" style=${{"--c":c.c,animationDelay:".7s"}}><div class="who"><span class="mk">${c.n[0]}</span><h2>${c.n}<small>${c.role}</small></h2></div>
+${sec.slice(0,r).map((x,i)=>html`<div class="blk" key=${i}><h3>${x[0]}</h3>${x[1]}</div>`)}
+${later&&r>=4&&html`<div class="blk new" key="un"><h3>What you couldn’t see before</h3><p>${c.un}</p></div>`}
+${r<4&&html`<div class="act"><button class="btn" onClick=${()=>setR(r+1)}>Continue</button></div>`}
+${r>=4&&html`<div key="dec" style=${{marginTop:40}}><h3 class="ask" style=${{fontSize:30,marginBottom:0}}>What would you do as ${c.n}?</h3><div class="opts">${c.ch.map((o,i)=>html`<button key=${i} class=${"opt"+(pick===i?" pick":"")} disabled=${pick!==null&&pick!==i} onClick=${()=>{if(pick===null){setPick(i);setDec({...dec,[ord[ord.length-1]]:i})}}}>${o[0]}</button>`)}</div></div>`}
+${pick!==null&&html`<div class="res"><b>What happens next</b><p>${c.ch[pick][1]}</p></div>`}
+${pick!==null&&rem.length>0&&html`<div class="sw"><h3>Switch Perspective</h3><p>That was one version of the moment. ${rem.length>1?"Others":s.chars[rem[0]].n} lived it very differently.</p><div class="row">${rem.map(i=>html`<button class="btn lt" key=${i} onClick=${()=>openRv(i)}>Switch to ${s.chars[i].n}</button>`)}${ord.length>=2&&html`<button class="btn ghost" onClick=${()=>setPh("reflect")}>See the full picture</button>`}</div></div>`}
+${pick!==null&&rem.length===0&&html`<div class="sw"><h3>Now you’ve seen every side.</h3><p>Let’s look at what each person missed, and what could have gone differently.</p><button class="btn lt" onClick=${()=>setPh("reflect")}>See the full picture</button></div>`}
+</div></div>`}
+function App(){const[v,setV]=useState(()=>location.hash.slice(1)||"home");
+const go=x=>{setV(x);try{history.replaceState(null,"","#"+x)}catch(e){}window.scrollTo(0,0)};
+useEffect(()=>{const f=()=>setV(location.hash.slice(1)||"home");addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
+const s=S.find(x=>x.id===v);
+return html`<div>${(s||v==="stories")&&html`<${Nav} go=${go}/>`}
+${s?html`<${Story} key=${s.id} s=${s} back=${()=>go("stories")} again=${()=>go("stories")}/>`:v==="stories"?html`<${Library} go=${go}/>`:html`<${Home} go=${go} lib=${()=>go("stories")}/>`}
+<footer><div class="wrap fg"><button class="logo" onClick=${()=>go("home")}>${Mark}<span>The Other Side</span></button><div class="fl"><button class="tl" onClick=${()=>go("home")}>Home</button><button class="tl" onClick=${()=>go("stories")}>Stories</button></div><p>Every story has another perspective. © 2026 The Other Side</p></div></footer></div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
